@@ -1,17 +1,27 @@
 class Solution:
-    def sortedSquares(self, nums: List[int]) -> List[int]:
-        n = len(nums)
-        result = [0] * n
+    def sortedSquares(self, nums: list[int]) -> list[int]:
+        neg=[]
+        pos=[]
+        total = []
 
-        left = 0
-        right = n - 1
-
-        for i in range(n - 1, -1, -1):
-            if abs(nums[left]) > abs(nums[right]):
-                result[i] = nums[left] ** 2
-                left += 1
+        for i in  range(0,len(nums)):
+            if nums[i] < 0:
+                neg.append(nums[i]) 
             else:
-                result[i] = nums[right] ** 2
-                right -= 1
+                pos.append(nums[i])
 
-        return result
+        for i in range(0,len(neg)):
+            neg[i] = neg[i]**2
+        neg.reverse()
+        for i in range(0,len(pos)):
+            pos[i] = pos[i]**2
+
+        total = neg + pos
+
+        total.sort()
+
+        return total
+
+        
+        
+         
